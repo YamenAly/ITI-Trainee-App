@@ -1,0 +1,22 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainee Delete</title>
+</head>
+<body>
+    <h1>Trainee Delete</h1>
+    <table border="1">
+        <tr>
+            <th>Students</th>
+        </tr>
+        {% for student in Students %}
+        {% if student.id == id %}
+            <tr>
+                <td>{{ student.name }}</td>
+            </tr>
+        {% end if %}
+        {% endfor %}
+     </table>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainee List</title>
+</head>
+<body>
+    <h1>Trainee List</h1>
+    <!-- <p>{{data_exists}}</p> -->
+     <table border="1">
+        <tr>
+            <th>Students</th>
+        </tr>
+        {% for name in Students %}
+            <tr>
+                <td>{{ name.name }}</td>
+            </tr>
+        {% endfor %}
+     </table>
+</body>
+</html>
