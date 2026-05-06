@@ -1,21 +1,26 @@
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trainee List</title>
-</head>
-<body>
-    <h1>Trainee List</h1>
-    <!-- <p>{{data_exists}}</p> -->
-     <table border="1">
+{% extends 'ITIan/base.html' %}
+
+{% block title %}Trainee List{% endblock %}
+
+{% block content %}
+    <a href="{% url 'Trainee_Add' %}"><button>Add Trainee</button></a>
+    <br><br>
+    <table border="1" cellpadding="10" cellspacing="0">
         <tr>
-            <th>Students</th>
+            <th>Name</th>
+            <th>Actions</th>
         </tr>
-        {% for name in Students %}
+        {% for trainee in trainees %}
             <tr>
-                <td>{{ name.name }}</td>
+                <td>{{ trainee.name }}</td>
+                <td>
+                    <a href="{% url 'Trainee_Details' trainee.ID %}"><button>Details</button></a>
+                    <a href="{% url 'Trainee_Update' trainee.ID %}"><button>Update</button></a>
+                    <a href="{% url 'Trainee_Delete' trainee.ID %}"><button>Delete</button></a>
+                </td>
             </tr>
         {% endfor %}
      </table>
-</body>
-</html>
+    <br>
+    <a href="{% url 'home' %}"><button>Back to Home</button></a>
+{% endblock %}

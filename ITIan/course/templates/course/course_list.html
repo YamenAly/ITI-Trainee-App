@@ -1,20 +1,28 @@
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Course List</title>
-</head>
-<body>
-    <h1>Course List</h1>
-    <table border="1">
+{% extends 'ITIan/base.html' %}
+
+{% block title %}Course List{% endblock %}
+
+{% block content %}
+    <a href="{% url 'Course_Add' %}"><button>Add Course</button></a>
+    <br><br>
+    <table border="1" cellpadding="10" cellspacing="0">
         <tr>
-            <th>Course names</th>
+            <th>Course ID</th>
+            <th>Name</th>
+            <th>Actions</th>
         </tr>
         {% for course in courses %}
             <tr>
+                <td>{{course.ID}}</td>
                 <td>{{course.name}}</td>
+                <td>
+                    <a href="{% url 'Course_Details' course.ID %}"><button>Details</button></a>
+                    <a href="{% url 'Course_Update' course.ID %}"><button>Update</button></a>
+                    <a href="{% url 'Course_Delete' course.ID %}"><button>Delete</button></a>
+                </td>
             </tr>
         {% endfor %}
      </table>
-</body>
-</html>
+    <br>
+    <a href="{% url 'home' %}"><button>Back to Home</button></a>
+{% endblock %}

@@ -1,15 +1,14 @@
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-</head>
-<body>
+{% extends 'ITIan/base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
     <h1>Login</h1>
     <form action="">
         Username <input type="text" name="" id="" placeholder="JohnDoe"><br>
         Password <input type="password" name="" id="" placeholder="*****"><br>
         <input type="button" value="Submit">
     </form>
-</body>
-</html>
+    <br>
+    <a href="{% url 'Registeration' %}"><button>Back</button></a>
+{% endblock %}

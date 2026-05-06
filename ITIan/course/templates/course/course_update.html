@@ -1,22 +1,21 @@
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Course Update</title>
-</head>
-<body>
+{% extends 'ITIan/base.html' %}
+
+{% block title %}Course Update{% endblock %}
+
+{% block content %}
     <h1>Course Update</h1>
-    <table border="1">
-        <tr>
-            <th>Course names</th>
-        </tr>
-        {% for course in courses %}
-        {% if course.id == id %}
-            <tr>
-                <td>{{course.name}}</td>
-            </tr>
-        {% endif %}
-        {% endfor %}
-     </table>
-</body>
-</html>
+    {% for course in courses %}
+    {% if course.ID == id %}
+    <form method="POST">
+        {% csrf_token %}
+        Name: <input type="text" name="name" value="{{ course.name }}"><br><br>
+        Code: <input type="text" name="code" value="{{ course.code }}"><br><br>
+        Track: <input type="text" name="track" value="{{ course.track }}"><br><br>
+        <input type="submit" value="Save Changes">
+        <a href="{% url 'Course_List' %}">Cancel</a>
+    </form>
+    {% endif %}
+    {% endfor %}
+    <br>
+    <a href="{% url 'Course_List' %}"><button>Back to List</button></a>
+{% endblock %}

@@ -1,15 +1,16 @@
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trainee Add</title>
-</head>
-<body>
+{% extends 'ITIan/base.html' %}
+
+{% block title %}Trainee Add{% endblock %}
+
+{% block content %}
     <h1>Trainee Add</h1>
-    <form action="">
-        Username <input type="text" placeholder="Enter your Name"><br>
-        Password <input type="password" placeholder="*****"><br>
-        <input type="button" value="Submit">
+    <form method="POST">
+        {% csrf_token %}
+        Name: <input type="text" name="name" placeholder="Yamen Aly"><br><br>
+        Age: <input type="number" name="age" placeholder="25"><br><br>
+        Degree: <input type="number" step="0.01" name="degree" placeholder="85.50"><br><br>
+        <input type="submit" value="Add Trainee">
     </form>
-</body>
-</html>
+    <br>
+    <a href="{% url 'Trainee_List' %}"><button>Back to List</button></a>
+{% endblock %}

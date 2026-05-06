@@ -1,12 +1,11 @@
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registeration</title>
-</head>
-<body>
+{% extends 'ITIan/base.html' %}
+
+{% block title %}Registeration{% endblock %}
+
+{% block content %}
     <h1>Registeration</h1>
-    <input type="button" value="Login"><br><br>
-    <input type="button" value="Sign Up">
-</body>
-</html>
+    <a href="{% url 'Registeration_Login' %}"><button>Login</button></a><br><br>
+    <a href="{% url 'Registeration_Signup' %}"><button>Sign Up</button></a>
+    <br><br>
+    <a href="{% url 'home' %}"><button>Back to Home</button></a>
+{% endblock %}

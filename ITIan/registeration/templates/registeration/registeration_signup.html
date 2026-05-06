@@ -1,10 +1,8 @@
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up</title>
-</head>
-<body>
+{% extends 'ITIan/base.html' %}
+
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
     <h1>Sign Up</h1>
     Email:            <input type="email" name="email" id="" placeholder="johndoe@mail.com"><br>
     First Name:       <input type="text" name="f_name" id="" placeholder="John"> <br>
@@ -13,5 +11,6 @@
     Password:         <input type="password" name="" id="" placeholder="*****"><br>
     Confirm Password: <input type="password" name="" id="" placeholder="*****"><br>
     <input type="button" value="Submit">
-</body>
-</html>
+    <br><br>
+    <a href="{% url 'Registeration' %}"><button>Back</button></a>
+{% endblock %}

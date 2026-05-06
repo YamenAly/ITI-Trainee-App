@@ -1,0 +1,28 @@
+{% extends 'ITIan/base.html' %}
+
+{% block title %}Home - ITIan{% endblock %}
+
+{% block content %}
+<div style="text-align: center; margin-top: 50px;">
+    <h1>Welcome to ITIan</h1>
+    <p>Please choose an application to manage:</p>
+    
+    <div style="display: flex; justify-content: center; gap: 20px; margin-top: 30px;">
+        <a href="/admin/" style="text-decoration: none;">
+            <button style="padding: 15px 30px; font-size: 18px; cursor: pointer;">Admin</button>
+        </a>
+        
+        <a href="{% url 'Trainee_List' %}" style="text-decoration: none;">
+            <button style="padding: 15px 30px; font-size: 18px; cursor: pointer;">Trainee</button>
+        </a>
+        
+        <a href="{% url 'Course_List' %}" style="text-decoration: none;">
+            <button style="padding: 15px 30px; font-size: 18px; cursor: pointer;">Course</button>
+        </a>
+        
+        <a href="{% url 'Registeration' %}" style="text-decoration: none;">
+            <button style="padding: 15px 30px; font-size: 18px; cursor: pointer;">Registeration</button>
+        </a>
+    </div>
+</div>
+{% endblock %}

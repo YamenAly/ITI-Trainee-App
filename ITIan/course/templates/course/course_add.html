@@ -1,14 +1,16 @@
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Course Add</title>
-</head>
-<body>
+{% extends 'ITIan/base.html' %}
+
+{% block title %}Course Add{% endblock %}
+
+{% block content %}
     <h1>Course Add</h1>
-    <form action="">
-        Course name <input type="text" placeholder="Enter your Name"><br>
-        <input type="button" value="Submit">
+    <form method="POST">
+        {% csrf_token %}
+        Name: <input type="text" name="name" placeholder="Python Basics"><br><br>
+        Course Code: <input type="text" name="code" placeholder="PY101"><br><br>
+        Track: <input type="text" name="track" placeholder="Python"><br><br>
+        <input type="submit" value="Add Course">
     </form>
-</body>
-</html>
+    <br>
+    <a href="{% url 'Course_List' %}"><button>Back to List</button></a>
+{% endblock %}

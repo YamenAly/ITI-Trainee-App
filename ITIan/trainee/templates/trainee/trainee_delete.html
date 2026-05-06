@@ -1,22 +1,30 @@
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trainee Delete</title>
-</head>
-<body>
+{% extends 'ITIan/base.html' %}
+
+{% block title %}Trainee Delete{% endblock %}
+
+{% block content %}
     <h1>Trainee Delete</h1>
     <table border="1">
         <tr>
-            <th>Students</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Degree</th>
         </tr>
-        {% for student in Students %}
-        {% if student.id == id %}
+        {% for trainee in trainees %}
+        {% if trainee.ID == id %}
             <tr>
-                <td>{{ student.name }}</td>
+                <td>{{ trainee.name }}</td>
+                <td>{{ trainee.age }}</td>
+                <td>{{ trainee.degree }}</td>
             </tr>
         {% endif %}
         {% endfor %}
      </table>
-</body>
-</html>
+     
+    <p>Are you sure you want to delete this trainee?</p>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="submit" value="Yes, Delete">
+        <a href="{% url 'Trainee_List' %}">Cancel</a>
+    </form>
+{% endblock %}
