@@ -4,11 +4,9 @@
 
 {% block content %}
     <h1>Trainee Add</h1>
-    <form method="POST">
+    <form method="POST" enctype="multipart/form-data">
         {% csrf_token %}
-        Name: <input type="text" name="name" placeholder="Yamen Aly"><br><br>
-        Age: <input type="number" name="age" placeholder="25"><br><br>
-        Degree: <input type="number" step="0.01" name="degree" placeholder="85.50"><br><br>
+        {{ form.as_p }}
         <input type="submit" value="Add Trainee">
     </form>
     <br>

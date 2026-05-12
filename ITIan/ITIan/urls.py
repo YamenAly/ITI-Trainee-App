@@ -25,7 +25,8 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('trainee/', include('trainee.urls')),
     path('course/', include('course.urls')),
-    path('registeration/', include('registeration.urls'))
+    path('registeration/', include('registeration.urls')),
+    path('registeration/', include('django.contrib.auth.urls'))
 ]
 
 if settings.DEBUG:

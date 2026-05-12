@@ -7,16 +7,25 @@
     <br><br>
     <table border="1" cellpadding="10" cellspacing="0">
         <tr>
+            <th>Image</th>
             <th>Name</th>
             <th>Actions</th>
         </tr>
         {% for trainee in trainees %}
             <tr>
+                <td>
+                    {% if trainee.image %}
+                        <img src="{{ trainee.image.url }}" width="50" height="50" style="object-fit: cover; border-radius: 50%;">
+                    {% else %}
+                        No image
+                    {% endif %}
+                </td>
                 <td>{{ trainee.name }}</td>
                 <td>
                     <a href="{% url 'Trainee_Details' trainee.ID %}"><button>Details</button></a>
                     <a href="{% url 'Trainee_Update' trainee.ID %}"><button>Update</button></a>
                     <a href="{% url 'Trainee_Delete' trainee.ID %}"><button>Delete</button></a>
+                    <a href="{% url 'Trainee_Soft_Delete' trainee.ID %}"><button>Soft Delete</button></a>
                 </td>
             </tr>
         {% endfor %}

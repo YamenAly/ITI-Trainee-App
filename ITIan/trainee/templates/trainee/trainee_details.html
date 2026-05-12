@@ -9,6 +9,17 @@
         <tr><th>Name</th><td>{{ trainee.name }}</td></tr>
         <tr><th>Age</th><td>{{ trainee.age }}</td></tr>
         <tr><th>Degree</th><td>{{ trainee.degree }}</td></tr>
+        <tr><th>Course</th><td>{{ trainee.course.name }}</td></tr>
+        <tr>
+            <th>Image</th>
+            <td>
+                {% if trainee.image %}
+                    <img src="{{ trainee.image.url }}" alt="{{ trainee.name }}" style="max-width: 200px;">
+                {% else %}
+                    No image
+                {% endif %}
+            </td>
+        </tr>
     </table>
     <br>
     <a href="{% url 'Trainee_List' %}"><button>Back to List</button></a>

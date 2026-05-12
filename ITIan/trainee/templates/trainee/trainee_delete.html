@@ -9,16 +9,20 @@
             <th>Name</th>
             <th>Age</th>
             <th>Degree</th>
+            <th>Course</th>
+            <th>Image</th>
         </tr>
-        {% for trainee in trainees %}
-        {% if trainee.ID == id %}
-            <tr>
-                <td>{{ trainee.name }}</td>
-                <td>{{ trainee.age }}</td>
-                <td>{{ trainee.degree }}</td>
-            </tr>
-        {% endif %}
-        {% endfor %}
+        <tr>
+            <td>{{ trainee.name }}</td>
+            <td>{{ trainee.age }}</td>
+            <td>{{ trainee.degree }}</td>
+            <td>{{ trainee.course.name }}</td>
+            <td>
+                {% if trainee.image %}
+                    <img src="{{ trainee.image.url }}" width="50">
+                {% endif %}
+            </td>
+        </tr>
      </table>
      
     <p>Are you sure you want to delete this trainee?</p>
