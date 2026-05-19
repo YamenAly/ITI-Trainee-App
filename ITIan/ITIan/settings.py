@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'rest_framework',
     'trainee.apps.TraineeConfig',
     'course.apps.CourseConfig',
     'registeration.apps.RegisterationConfig'

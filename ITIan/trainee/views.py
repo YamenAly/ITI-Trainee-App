@@ -96,3 +96,35 @@ def trainee_soft_delete(request, id):
     trainee.save()
     return redirect("Trainee_List")
 
+
+from rest_framework import viewsets, status
+from rest_framework.decorators import action
+from rest_framework.response import Response
+from .serializers import TraineeSerializer
+
+class TraineeViewSet(viewsets.ModelViewSet):
+    serializer_class = TraineeSerializer
+
+    def get_queryset(self):
+        queryset = Trainee.objects.all()
+        show_inactive = self.request.query_params.get('show_inactive', 'false').lower() == 'true'
+        if not show_inactive:
+            queryset = queryset.filter(is_active=True)
+        return queryset
+
+    @action(detail=True, methods=['get', 'post'], url_path='soft-delete')
+    def soft_delete(self, request, pk=None):
+        try:
+            trainee = self.get_object()
+            trainee.is_active = False
+            trainee.save()
+            return Response(
+                {"detail": f"Trainee '{trainee.name}' has been soft deleted successfully.", "is_active": trainee.is_active},
+                status=status.HTTP_200_OK
+            )
+        except Trainee.DoesNotExist:
+            return Response(
+                {"detail": "Trainee not found."},
+                status=status.HTTP_404_NOT_FOUND
+            )
+
